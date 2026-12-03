@@ -1,0 +1,15 @@
+{
+  "name": "plane-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Additive AI-agent sidecar for Plane (DeepInfra-backed). Does not modify Plane backend or database.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "smoke": "node src/smoke.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
