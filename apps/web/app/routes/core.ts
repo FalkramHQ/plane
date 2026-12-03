@@ -386,6 +386,10 @@ export const coreRoutes: RouteConfigEntry[] = [
   // → /:workspaceSlug/projects/:projectId/intake
   route(":workspaceSlug/projects/:projectId/inbox", "routes/redirects/core/inbox.tsx"),
 
+  // Project root redirect: /:workspaceSlug/projects/:projectId
+  // → /:workspaceSlug/projects/:projectId/issues (Linear-style: land on work items)
+  route(":workspaceSlug/projects/:projectId", "routes/redirects/core/project-root.tsx"),
+
   // Sign-up redirects
   route("accounts/sign-up", "routes/redirects/core/accounts-signup.tsx"),
 
