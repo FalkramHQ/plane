@@ -72,11 +72,11 @@ export const PLANS_LIST: TPlanePlans[] = ["free", "one", "pro", "business", "ent
 export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   {
     id: "project-work-tracking",
-    title: "Project + work tracking",
+    title: "Team + work tracking",
     features: [
       {
-        title: "Projects",
-        description: "Add projects to house issues, cycles, and modules.",
+        title: "Teams",
+        description: "Add teams to house issues, cycles, and projects.",
         cloud: {
           free: true,
           one: true,
@@ -119,7 +119,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Modules",
+        title: "Projects",
         description: "Group replicable work in modules with their own\nleads.",
         cloud: {
           free: true,
@@ -294,7 +294,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Module Overview",
+        title: "Project Overview",
         description: "Like Cycle Overviews, see relevant details and\nprogress charts for each module.",
         cloud: {
           free: false,
@@ -305,7 +305,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Auto-assignment In Modules",
+        title: "Auto-assignment In Projects",
         description: "Choose assignment rules for issues in a\nmodule including Linear, Round Robin, or Capacity.",
         cloud: {
           free: false,
@@ -328,7 +328,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       //   },
       // },
       {
-        title: "Public, Private, and Secret projects",
+        title: "Public, Private, and Secret teams",
         description:
           "Public projects are visible and accessible to\neveryone. Private ones are visible but need approval\nto join. Secret projects aren't visible or accessible.",
         cloud: {
@@ -340,7 +340,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "State Of Projects",
+        title: "State Of Teams",
         description:
           "See all projects laid across states that highlight\nthose that need attention and those on track.",
         cloud: {
@@ -379,7 +379,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       },
       {
         title: "Teamspace Cycles",
-        description: "See multiple cycles in multiple projects at once.",
+        description: "See multiple cycles in multiple teams at once.",
         cloud: {
           free: false,
           one: false,
@@ -389,7 +389,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Project Templates",
+        title: "Team Templates",
         description: "Save states, workflows, automation, and other project\nsettings into templates.",
         cloud: {
           free: false,
@@ -1301,10 +1301,10 @@ export const PLANE_PLANS: PlanePlans = {
     },
   },
   planHighlights: {
-    free: ["Upto 12 users", "Pages", "Unlimited projects", "Unlimited cycles and modules"],
+    free: ["Upto 12 users", "Pages", "Unlimited teams", "Unlimited cycles and projects"],
     one: ["Upto 50 users", "OIDC and SAML", "Active cycles", "Limited time tracking"],
     pro: ["Unlimited users", "Custom issues + Properties", "Issue templates", "Full Time Tracking"],
-    business: ["RBAC", "Project Templates", "Baselines And Deviations", "Custom Reports"],
+    business: ["RBAC", "Team Templates", "Baselines And Deviations", "Custom Reports"],
     enterprise: ["Private + managed deployments", "GAC", "LDAP support", "Databases + Formulas"],
   },
   planComparison: PLANS_COMPARISON_LIST,

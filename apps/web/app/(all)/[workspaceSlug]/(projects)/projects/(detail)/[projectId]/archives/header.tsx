@@ -43,7 +43,7 @@ const PROJECT_ARCHIVES_BREADCRUMB_LIST: {
     icon: CycleIcon,
   },
   modules: {
-    label: "Modules",
+    label: "Projects",
     href: "/modules",
     icon: ModuleIcon,
   },

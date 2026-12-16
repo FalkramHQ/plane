@@ -36,13 +36,13 @@ type Props = {
 const integrationDetails: { [key: string]: any } = {
   github: {
     logo: GithubLogo,
-    installed: "Activate GitHub on individual projects to sync with specific repositories.",
-    notInstalled: "Connect with GitHub with your Plane workspace to sync project issues.",
+    installed: "Activate GitHub on individual teams to sync with specific repositories.",
+    notInstalled: "Connect with GitHub with your Plane workspace to sync team issues.",
   },
   slack: {
     logo: SlackLogo,
-    installed: "Activate Slack on individual projects to sync with specific channels.",
-    notInstalled: "Connect with Slack with your Plane workspace to sync project issues.",
+    installed: "Activate Slack on individual teams to sync with specific channels.",
+    notInstalled: "Connect with Slack with your Plane workspace to sync team issues.",
   },
 };
 

@@ -185,7 +185,7 @@ export const IssueDetailRoot = observer(function IssueDetailRoot(props: TIssueDe
           });
           await removeFromModulePromise;
         } catch (error) {
-          console.log("Error in removing issue from module:", error);
+          console.log("Error in removing issue from project:", error);
         }
       },
       changeModulesInIssue: async (

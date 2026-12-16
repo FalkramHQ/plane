@@ -34,9 +34,9 @@
       }
     },
     "errors": {
-      "snooze_permission": "Only project admins can snooze/Un-snooze issues",
-      "accept_permission": "Only project admins can accept issues",
-      "decline_permission": "Only project admins can deny issues"
+      "snooze_permission": "Only team admins can snooze/Un-snooze issues",
+      "accept_permission": "Only team admins can accept issues",
+      "decline_permission": "Only team admins can deny issues"
     },
     "actions": {
       "accept": "Accept",
@@ -47,7 +47,7 @@
       "delete": "Delete",
       "open": "Open issue",
       "mark_as_duplicate": "Mark as duplicate",
-      "move": "Move {value} to project issues"
+      "move": "Move {value} to team issues"
     },
     "source": {
       "in-app": "in-app"

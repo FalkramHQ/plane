@@ -53,14 +53,14 @@ export const ModuleEmptyState = observer(function ModuleEmptyState() {
         setToast({
           type: TOAST_TYPE.SUCCESS,
           title: "Success!",
-          message: "Issues added to the module successfully.",
+          message: "Issues added to the project successfully.",
         })
       )
       .catch(() =>
         setToast({
           type: TOAST_TYPE.ERROR,
           title: "Error!",
-          message: "Selected issues could not be added to the module. Please try again.",
+          message: "Selected issues could not be added to the project. Please try again.",
         })
       );
   };

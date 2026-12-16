@@ -4,8 +4,8 @@
       "quickstart_guide": "Your quickstart guide",
       "not_right_now": "Not right now",
       "create_project": {
-        "title": "Create a project",
-        "description": "Most things start with a project in Plane.",
+        "title": "Create a team",
+        "description": "Most things start with a team in Plane.",
         "cta": "Get started"
       },
       "invite_team": {
@@ -40,14 +40,14 @@
     "recents": {
       "title": "Recents",
       "empty": {
-        "project": "Your recent projects will appear here once you visit one.",
+        "project": "Your recent teams will appear here once you visit one.",
         "page": "Your recent pages will appear here once you visit one.",
         "issue": "Your recent issues will appear here once you visit one.",
         "default": "You don't have any recents yet."
       },
       "filters": {
         "all": "All",
-        "projects": "Projects",
+        "projects": "Teams",
         "pages": "Pages",
         "issues": "Issues"
       }

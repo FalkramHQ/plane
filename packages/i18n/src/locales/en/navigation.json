@@ -9,7 +9,7 @@
   "sidebar": {
     "stickies": "Stickies",
     "your_work": "My issues",
-    "projects": "Projects",
+    "projects": "Teams",
     "pages": "Pages",
     "new_work_item": "New issue",
     "home": "Home",
@@ -19,7 +19,7 @@
     "analytics": "Analytics",
     "work_items": "Issues",
     "cycles": "Cycles",
-    "modules": "Modules",
+    "modules": "Projects",
     "intake": "Triage",
     "drafts": "Drafts",
     "favorites": "Favorites",

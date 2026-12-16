@@ -33,9 +33,9 @@
         "failed": "Issue could not be removed from the cycle. Please try again."
       },
       "module": {
-        "loading": "Removing issue from the module",
-        "success": "Issue removed from the module successfully.",
-        "failed": "Issue could not be removed from the module. Please try again."
+        "loading": "Removing issue from the project",
+        "success": "Issue removed from the project successfully.",
+        "failed": "Issue could not be removed from the project. Please try again."
       },
       "parent": {
         "label": "Remove parent issue"
@@ -168,7 +168,7 @@
       "confirm_message": "Are you sure you want to archive the issue? All your archived issues can be restored later.",
       "success": {
         "label": "Archive success",
-        "message": "Your archives can be found in project archives."
+        "message": "Your archives can be found in team archives."
       },
       "failed": {
         "message": "Issue could not be archived. Please try again."
@@ -177,7 +177,7 @@
     "restore": {
       "success": {
         "title": "Restore success",
-        "message": "Your issue can be found in project issues."
+        "message": "Your issue can be found in team issues."
       },
       "failed": {
         "message": "Issue could not be restored. Please try again."
@@ -216,10 +216,10 @@
     "open_in_full_screen": "Open issue in full screen",
     "duplicate": {
       "modal": {
-        "title": "Make a copy to another project",
+        "title": "Make a copy to another team",
         "description1": "This creates a copy of the issue.",
         "description2": "All property data will be removed while duplicating.",
-        "placeholder": "Select a project"
+        "placeholder": "Select a team"
       }
     },
     "toast": {
@@ -355,7 +355,7 @@
       },
       "create_button": {
         "label": "Create recurring issue",
-        "no_permission": "Contact your project admin to create recurring issues"
+        "no_permission": "Contact your team admin to create recurring issues"
       }
     },
     "empty_state": {

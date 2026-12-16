@@ -41,7 +41,7 @@ export const SidebarWrapper = observer(function SidebarWrapper(props: TSidebarWr
   const { togglePowerKModal } = usePowerK();
   const { toggleCreateIssueModal } = useCommandPalette();
   // The projects app gets a Linear-style header: workspace switcher, search, compose
-  const isAppSidebar = title === "Projects";
+  const isAppSidebar = title === "Teams";
   const windowSize = useSize();
   // refs
   const ref = useRef<HTMLDivElement>(null);
@@ -89,7 +89,7 @@ export const SidebarWrapper = observer(function SidebarWrapper(props: TSidebarWr
             <div className="flex items-center justify-between gap-2 px-2">
               <span className="pt-1 text-16 font-medium text-primary">{title}</span>
               <div className="flex items-center gap-2">
-                {title === "Projects" && (
+                {title === "Teams" && (
                   <IconButton
                     size="base"
                     variant="ghost"
