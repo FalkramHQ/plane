@@ -13,7 +13,7 @@ import { CheckIcon } from "@plane/propel/icons";
 import type { TCycleGroups } from "@plane/types";
 import { CircularProgressIndicator } from "@plane/ui";
 // components
-import { generateQueryParams, calculateCycleProgress } from "@plane/utils";
+import { generateQueryParams, calculateCycleProgress, cn } from "@plane/utils";
 import { ListItem } from "@/components/core/list";
 // hooks
 import { useCycle } from "@/hooks/store/use-cycle";
@@ -78,6 +78,8 @@ export const CyclesListItem = observer(function CyclesListItem(props: TCyclesLis
   const handleItemClick = cycleDetails.archived_at ? handleArchivedCycleClick : undefined;
 
   const progress = calculateCycleProgress(cycleDetails);
+  const completedIssues = cycleDetails.completed_issues ?? 0;
+  const totalIssues = cycleDetails.total_issues ?? 0;
 
   return (
     <ListItem
@@ -93,6 +95,20 @@ export const CyclesListItem = observer(function CyclesListItem(props: TCyclesLis
             <span className="text-9 text-primary">{`${progress}%`}</span>
           )}
         </CircularProgressIndicator>
+      }
+      appendTitleElement={
+        <div className="hidden items-center gap-2.5 sm:flex">
+          <span className="text-11 text-tertiary tabular-nums">{`${completedIssues}/${totalIssues}`}</span>
+          <div className="h-1 w-20 overflow-hidden rounded-full bg-layer-2">
+            <div
+              className={cn(
+                "h-full rounded-full transition-all",
+                progress === 100 ? "bg-success-primary" : "bg-accent-primary"
+              )}
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        </div>
       }
       actionableItems={
         <CycleListItemAction

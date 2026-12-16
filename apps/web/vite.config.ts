@@ -33,6 +33,21 @@ export default defineConfig(() => ({
   },
   server: {
     host: "127.0.0.1",
+    // Local UI work against a real backend: PLANE_DEV_PROXY=https://your-plane-host pnpm dev
+    proxy: process.env.PLANE_DEV_PROXY
+      ? Object.fromEntries(
+          ["/api", "/auth", "/live", "/uploads", "/god-mode", "/spaces"].map((p) => [
+            p,
+            {
+              target: process.env.PLANE_DEV_PROXY,
+              changeOrigin: true,
+              secure: true,
+              cookieDomainRewrite: "",
+              headers: { origin: process.env.PLANE_DEV_PROXY, referer: `${process.env.PLANE_DEV_PROXY}/` },
+            },
+          ])
+        )
+      : undefined,
   },
   // No SSR-specific overrides needed; alias resolves to ESM build
 }));

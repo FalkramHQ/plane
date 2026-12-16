@@ -158,7 +158,7 @@ export const ImagePickerPopover = observer(function ImagePickerPopover(props: Pr
         )
         .then((res) => uploadCallback(res.asset_url))
         .catch((error) => {
-          console.error("Error uploading project cover image:", error);
+          console.error("Error uploading team cover image:", error);
           setIsImageUploading(false);
           setToast({
             message: error?.error ?? "The image could not be uploaded",

@@ -82,7 +82,7 @@ export const LeaveProjectModal = observer(function LeaveProjectModal(props: ILea
         setToast({
           type: TOAST_TYPE.ERROR,
           title: "Error!",
-          message: "Please enter the project name as shown in the description.",
+          message: "Please enter the team name as shown in the description.",
         });
       }
     } else {
@@ -109,7 +109,7 @@ export const LeaveProjectModal = observer(function LeaveProjectModal(props: ILea
         <span>
           <p className="text-13 leading-7 text-secondary">
             Are you sure you want to leave the project -
-            <span className="font-medium text-primary">{` "${project?.name}" `}</span>? All of the work items associated
+            <span className="font-medium text-primary">{` "${project?.name}" `}</span>? All of the issues associated
             with you will become inaccessible.
           </p>
         </span>
@@ -133,7 +133,7 @@ export const LeaveProjectModal = observer(function LeaveProjectModal(props: ILea
                 onChange={onChange}
                 ref={ref}
                 hasError={Boolean(errors.projectName)}
-                placeholder="Enter project name"
+                placeholder="Enter team name"
                 className="mt-2 w-full"
               />
             )}

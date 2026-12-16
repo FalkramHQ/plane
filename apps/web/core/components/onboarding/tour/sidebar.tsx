@@ -17,7 +17,7 @@ const sidebarOptions: {
 }[] = [
   {
     key: "work-items",
-    label: "Work items",
+    label: "Issues",
     Icon: WorkItemsIcon,
   },
   {
@@ -27,7 +27,7 @@ const sidebarOptions: {
   },
   {
     key: "modules",
-    label: "Modules",
+    label: "Projects",
     Icon: ModuleIcon,
   },
   {

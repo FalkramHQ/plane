@@ -68,7 +68,7 @@ const USER_DOMAIN = [
   "Legal",
   "Finance",
   "Human Resources",
-  "Project",
+  "Team",
   "Other",
 ];
 

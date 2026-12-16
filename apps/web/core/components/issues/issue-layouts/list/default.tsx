@@ -172,7 +172,7 @@ export const List = observer(function List(props: IList) {
                 ))}
               </div>
 
-              <IssueBulkOperationsRoot selectionHelpers={helpers} />
+              <IssueBulkOperationsRoot selectionHelpers={helpers} updateIssue={updateIssue} />
             </>
           )}
         </MultipleSelectGroup>

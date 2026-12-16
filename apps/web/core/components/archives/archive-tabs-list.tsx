@@ -19,7 +19,7 @@ const ARCHIVES_TAB_LIST: {
 }[] = [
   {
     key: "issues",
-    label: "Work items",
+    label: "Issues",
     shouldRender: () => true,
   },
   {
@@ -29,7 +29,7 @@ const ARCHIVES_TAB_LIST: {
   },
   {
     key: "modules",
-    label: "Modules",
+    label: "Projects",
     shouldRender: (projectDetails) => projectDetails.module_view,
   },
 ];

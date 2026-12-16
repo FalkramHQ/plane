@@ -42,7 +42,8 @@ export const ProjectAppSidebar = observer(function ProjectAppSidebar() {
   // handlers
   const handleWidthChange = (width: number) => setValue(width);
 
-  if (isNotificationsPath) return null;
+  // Linear keeps the sidebar visible in Inbox
+  void isNotificationsPath;
 
   return (
     <>

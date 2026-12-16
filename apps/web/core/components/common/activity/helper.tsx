@@ -116,7 +116,7 @@ export const messages = (activity: TProjectActivity): { message: string | ReactN
       };
     case "description":
       return {
-        message: newValue ? "updated the project description" : "removed the project description",
+        message: newValue ? "updated the team description" : "removed the team description",
       };
     case "start_date":
       return {
@@ -283,7 +283,7 @@ export const messages = (activity: TProjectActivity): { message: string | ReactN
       };
     case "is_issue_type_enabled":
       return {
-        message: <>{getBooleanActionText(newValue)} work item types</>,
+        message: <>{getBooleanActionText(newValue)} issue types</>,
       };
     default:
       return {

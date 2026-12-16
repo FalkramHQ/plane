@@ -73,7 +73,7 @@ export const ConfirmProjectMemberRemove = observer(function ConfirmProjectMember
                 ) : (
                   <>
                     Are you sure you want to remove member- <span className="font-bold">{data?.display_name}</span>?
-                    They will no longer have access to this project. This action cannot be undone.
+                    They will no longer have access to this team. This action cannot be undone.
                   </>
                 )}
               </p>

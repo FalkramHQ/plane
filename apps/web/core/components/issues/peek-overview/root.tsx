@@ -207,7 +207,7 @@ export const IssuePeekOverview = observer(function IssuePeekOverview(props: IWor
           await removeFromModulePromise;
           fetchActivities(workspaceSlug, projectId, issueId);
         } catch (error) {
-          console.error("Error removing issue from module", error);
+          console.error("Error removing issue from project", error);
         }
       },
     }),

@@ -6,6 +6,8 @@
 
 import type { ReactNode } from "react";
 import { observer } from "mobx-react";
+import useSWR from "swr";
+import { useWorkspaceNotifications } from "@/hooks/store/notifications";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 // plane imports
@@ -39,6 +41,12 @@ export const SidebarItemBase = observer(function SidebarItemBase({
   const { allowPermissions } = useUserPermissions();
   const { isWorkspaceItemPinned } = useWorkspaceNavigationPreferences();
   const { data } = useUser();
+  const { unreadNotificationsCount, getUnreadNotificationsCount } = useWorkspaceNotifications();
+  useSWR(
+    item.key === "inbox" && workspaceSlug ? "WORKSPACE_UNREAD_NOTIFICATION_COUNT" : null,
+    workspaceSlug ? () => getUnreadNotificationsCount(workspaceSlug.toString()) : null
+  );
+  const unread = item.key === "inbox" ? (unreadNotificationsCount?.total_unread_notifications_count ?? 0) : 0;
 
   const { toggleSidebar, isExtendedSidebarOpened, toggleExtendedSidebar } = useAppTheme();
 
@@ -48,6 +56,7 @@ export const SidebarItemBase = observer(function SidebarItemBase({
   };
 
   const staticItems = [
+    "inbox",
     "home",
     "pi_chat",
     "projects",
@@ -74,6 +83,9 @@ export const SidebarItemBase = observer(function SidebarItemBase({
           {icon}
           <p className="text-13 leading-5 font-medium">{t(item.labelTranslationKey)}</p>
         </div>
+        {unread > 0 && (
+          <span className="ml-auto rounded-sm px-1 text-11 font-medium text-tertiary tabular-nums">{unread}</span>
+        )}
         {additionalRender?.(item.key, slug)}
       </SidebarNavItem>
     </Link>

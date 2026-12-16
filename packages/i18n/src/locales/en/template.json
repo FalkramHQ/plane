@@ -2,16 +2,16 @@
   "templates": {
     "settings": {
       "title": "Templates",
-      "description": "Save 80% time spent on creating projects, work items, and pages when you use templates.",
-      "new_project_template": "New project template",
-      "new_work_item_template": "New work item template",
+      "description": "Save 80% time spent on creating teams, issues, and pages when you use templates.",
+      "new_project_template": "New team template",
+      "new_work_item_template": "New issue template",
       "new_page_template": "New page template",
       "options": {
         "project": {
-          "label": "Project templates"
+          "label": "Team templates"
         },
         "work_item": {
-          "label": "Work item templates"
+          "label": "Issue templates"
         },
         "page": {
           "label": "Page templates"
@@ -20,7 +20,7 @@
       "create_template": {
         "label": "Create template",
         "no_permission": {
-          "project": "Contact your project admin to create templates",
+          "project": "Contact your team admin to create templates",
           "workspace": "Contact your workspace admin to create templates"
         }
       },
@@ -35,14 +35,14 @@
           "info": "Derived from workspace"
         },
         "project": {
-          "info": "Derived from project"
+          "info": "Derived from team"
         }
       },
       "form": {
         "project": {
           "template": {
             "name": {
-              "placeholder": "Name your project template.",
+              "placeholder": "Name your team template.",
               "validation": {
                 "required": "Template name is required",
                 "maxLength": "Template name should be less than 255 characters"
@@ -53,18 +53,18 @@
             }
           },
           "name": {
-            "placeholder": "Name your project.",
+            "placeholder": "Name your team.",
             "validation": {
-              "required": "Project title is required",
-              "maxLength": "Project title should be less than 255 characters"
+              "required": "Team title is required",
+              "maxLength": "Team title should be less than 255 characters"
             }
           },
           "description": {
-            "placeholder": "Describe the purpose and goals of this project."
+            "placeholder": "Describe the purpose and goals of this team."
           },
           "button": {
-            "create": "Create project template",
-            "update": "Update project template"
+            "create": "Create team template",
+            "update": "Update team template"
           }
         },
         "work_item": {
@@ -81,14 +81,14 @@
             }
           },
           "name": {
-            "placeholder": "Give this work item a title.",
+            "placeholder": "Give this issue a title.",
             "validation": {
-              "required": "Work item title is required",
-              "maxLength": "Work item title should be less than 255 characters"
+              "required": "Issue title is required",
+              "maxLength": "Issue title should be less than 255 characters"
             }
           },
           "description": {
-            "placeholder": "Describe this work item so its clear what you will accomplish when you complete this."
+            "placeholder": "Describe this issue so its clear what you will accomplish when you complete this."
           },
           "button": {
             "create": "Create work-item template",
@@ -133,7 +133,7 @@
           },
           "short_description": {
             "label": "Short description",
-            "placeholder": "This template is great for Project Managers who manage several projects at the same time.",
+            "placeholder": "This template is great for Team Managers who manage several teams at the same time.",
             "validation": {
               "required": "Short description is required"
             }
@@ -227,23 +227,23 @@
     "empty_state": {
       "upgrade": {
         "title": "Templates",
-        "description": "With project, work-item, and page templates in Plane, you don't have to create a project from scratch or set work item props manually.",
+        "description": "With team, work-item, and page templates in Plane, you don't have to create a team from scratch or set issue props manually.",
         "sub_description": "Get 80% of your admin time back when you use Templates."
       },
       "no_templates": {
         "button": "Create your first template"
       },
       "no_labels": {
-        "description": "No labels yet. Create labels to help organize and filter work items in you project."
+        "description": "No labels yet. Create labels to help organize and filter issues in you team."
       },
       "no_modules": {
-        "description": "No modules yet. Organize work into sub-projects with dedicated leads and assignees."
+        "description": "No projects yet. Organize work into sub-teams with dedicated leads and assignees."
       },
       "no_work_items": {
-        "description": "No work items yet. Add one to structure your work better."
+        "description": "No issues yet. Add one to structure your work better."
       },
       "no_sub_work_items": {
-        "description": "No sub-work items yet. Add one to structure your work better."
+        "description": "No sub-issues yet. Add one to structure your work better."
       },
       "page": {
         "no_templates": {
@@ -318,11 +318,11 @@
         "project": "Add new template"
       },
       "label": {
-        "project": "Pick a project template",
+        "project": "Pick a team template",
         "page": "Choose from template"
       },
       "tooltip": {
-        "work_item": "Pick a work item template"
+        "work_item": "Pick an issue template"
       },
       "no_results": {
         "work_item": "No templates found.",

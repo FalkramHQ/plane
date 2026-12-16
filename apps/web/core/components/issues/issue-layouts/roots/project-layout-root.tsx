@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { IssueViewTabsPortal } from "@/components/issues/view-tabs";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 import useSWR from "swr";
@@ -78,6 +79,7 @@ export const ProjectLayoutRoot = observer(function ProjectLayoutRoot() {
       >
         {({ filter: projectWorkItemsFilter }) => (
           <div className="relative flex h-full w-full flex-col overflow-hidden">
+            {projectWorkItemsFilter && <IssueViewTabsPortal filter={projectWorkItemsFilter} />}
             {projectWorkItemsFilter && (
               <WorkItemFiltersRow
                 filter={projectWorkItemsFilter}

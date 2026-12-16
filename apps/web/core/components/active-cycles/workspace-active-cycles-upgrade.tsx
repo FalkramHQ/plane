@@ -30,7 +30,7 @@ export const WORKSPACE_ACTIVE_CYCLES_DETAILS = [
     key: "10000_feet_view",
     title: "10,000-feet view of all active cycles.",
     description:
-      "Zoom out to see running cycles across all your projects at once instead of going from Cycle to Cycle in each project.",
+      "Zoom out to see running cycles across all your teams at once instead of going from Cycle to Cycle in each team.",
     icon: Folder,
   },
   {
@@ -48,9 +48,9 @@ export const WORKSPACE_ACTIVE_CYCLES_DETAILS = [
   },
   {
     key: "quickly_see_make_or_break_issues",
-    title: "Quickly see make-or-break work items. ",
+    title: "Quickly see make-or-break issues. ",
     description:
-      "Preview high-priority work items for each cycle against due dates. See all of them per cycle in one click.",
+      "Preview high-priority issues for each cycle against due dates. See all of them per cycle in one click.",
     icon: AlertOctagon,
   },
   {
@@ -63,7 +63,7 @@ export const WORKSPACE_ACTIVE_CYCLES_DETAILS = [
     key: "stay_ahead_of_blockers",
     title: "Stay ahead of blockers.",
     description:
-      "Spot challenges from one project to another and see inter-cycle dependencies that aren’t obvious from any other view.",
+      "Spot challenges from one team to another and see inter-cycle dependencies that aren’t obvious from any other view.",
     icon: Microscope,
   },
 ];

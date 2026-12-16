@@ -179,10 +179,10 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
       <Row
         ref={issueRef}
         className={cn(
-          "group/list-block relative flex min-h-11 flex-col gap-3 bg-layer-transparent py-3 text-13 transition-colors hover:bg-layer-transparent-hover",
+          "group/list-block relative flex min-h-10 flex-col gap-3 border-b-0 bg-layer-transparent py-2 pr-3 text-13 transition-colors duration-75 hover:bg-layer-transparent-hover",
           {
             "border-accent-strong": getIsIssuePeeked(issue.id) && peekIssue?.nestingLevel === nestingLevel,
-            "border-strong-1": isIssueActive,
+            "bg-layer-transparent-hover": isIssueActive,
             "last:border-b-transparent": !getIsIssuePeeked(issue.id) && !isIssueActive,
             "bg-accent-primary/5 hover:bg-accent-primary/10": isIssueSelected,
             "bg-layer-1": isCurrentBlockDragging,
@@ -194,9 +194,9 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
           if (!isDraggingAllowed) {
             setToast({
               type: TOAST_TYPE.WARNING,
-              title: "Cannot move work item",
+              title: "Cannot move issue",
               message: !canEditIssueProperties
-                ? "You are not allowed to move this work item"
+                ? "You are not allowed to move this issue"
                 : "Drag and drop is disabled for the current grouping",
             });
           }
@@ -210,7 +210,7 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
                 <Tooltip
                   tooltipContent={
                     <>
-                      Only work items within the current
+                      Only issues within the current
                       <br />
                       project can be selected.
                     </>
@@ -232,6 +232,19 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
                     />
                   </div>
                 </Tooltip>
+              )}
+              {/* Linear-style: priority icon leads the row */}
+              {!issue?.tempId && (
+                <IssueProperties
+                  className="flex flex-shrink-0 items-center"
+                  issue={issue}
+                  isReadOnly={!canEditIssueProperties}
+                  updateIssue={updateIssue}
+                  displayProperties={displayProperties}
+                  activeLayout="List"
+                  isEpic={isEpic}
+                  slot="priority"
+                />
               )}
               {displayProperties && (displayProperties.key || displayProperties.issue_type) && (
                 <div className="flex-shrink-0" style={{ minWidth: `${keyMinWidth}px` }}>
@@ -270,6 +283,18 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
               )}
             </div>
 
+            {!issue?.tempId && (
+              <IssueProperties
+                className="mr-1.5 flex flex-shrink-0 items-center"
+                issue={issue}
+                isReadOnly={!canEditIssueProperties}
+                updateIssue={updateIssue}
+                displayProperties={displayProperties}
+                activeLayout="List"
+                isEpic={isEpic}
+                slot="state"
+              />
+            )}
             <Tooltip
               tooltipContent={issue.name}
               isMobile={isMobile}
@@ -277,7 +302,7 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
               disabled={isCurrentBlockDragging}
               renderByDefault={false}
             >
-              <p className="cursor-pointer truncate text-body-xs-medium text-primary">{issue.name}</p>
+              <p className="cursor-pointer truncate text-13 font-medium text-primary">{issue.name}</p>
             </Tooltip>
           </div>
           {!issue?.tempId && (
@@ -305,6 +330,7 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
                 displayProperties={displayProperties}
                 activeLayout="List"
                 isEpic={isEpic}
+                slot="trailing"
               />
               {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
               <div

@@ -101,7 +101,7 @@ export const ModuleAnalyticsSidebar = observer(function ModuleAnalyticsSidebar(p
       setToast({
         type: TOAST_TYPE.SUCCESS,
         title: "Success!",
-        message: "Module link deleted successfully.",
+        message: "Project link deleted successfully.",
       });
     } catch (_error) {
       setToast({
@@ -120,7 +120,7 @@ export const ModuleAnalyticsSidebar = observer(function ModuleAnalyticsSidebar(p
     setToast({
       type: TOAST_TYPE.SUCCESS,
       title: "Success!",
-      message: "Module updated successfully.",
+      message: "Project updated successfully.",
     });
   };
 
@@ -154,13 +154,11 @@ export const ModuleAnalyticsSidebar = observer(function ModuleAnalyticsSidebar(p
   const moduleStatus = MODULE_STATUS.find((status) => status.value === moduleDetails.status);
 
   const issueCount =
-    moduleDetails.total_issues === 0
-      ? "0 work items"
-      : `${moduleDetails.completed_issues}/${moduleDetails.total_issues}`;
+    moduleDetails.total_issues === 0 ? "0 issues" : `${moduleDetails.completed_issues}/${moduleDetails.total_issues}`;
 
   const issueEstimatePointCount =
     moduleDetails.total_estimate_points === 0
-      ? "0 work items"
+      ? "0 issues"
       : `${moduleDetails.completed_estimate_points}/${moduleDetails.total_estimate_points}`;
 
   const isEditingAllowed = allowPermissions(

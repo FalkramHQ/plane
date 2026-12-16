@@ -100,7 +100,7 @@ export const useIssueActionHandlers = (props: MenuItemFactoryProps) => {
       setToast({
         type: TOAST_TYPE.SUCCESS,
         title: "Link copied",
-        message: "Work item link copied to clipboard",
+        message: "Issue link copied to clipboard",
       })
     );
 
@@ -117,14 +117,14 @@ export const useIssueActionHandlers = (props: MenuItemFactoryProps) => {
         setToast({
           type: TOAST_TYPE.SUCCESS,
           title: "Restore success",
-          message: "Your work item can be found in project work items.",
+          message: "Your issue can be found in team issues.",
         });
       })
       .catch(() => {
         setToast({
           type: TOAST_TYPE.ERROR,
           title: "Error!",
-          message: "Work item could not be restored. Please try again.",
+          message: "Issue could not be restored. Please try again.",
         });
       });
   };
@@ -215,9 +215,9 @@ export const useMenuItemFactory = (props: MenuItemFactoryProps) => {
 
   const createRemoveFromModuleMenuItem = (): TContextMenuItem => ({
     key: "remove-from-module",
-    title: "Remove from module",
+    title: "Remove from project",
     icon: XCircle,
-    action: () => handleOptionalAction(handleRemoveFromView, "Remove from module"),
+    action: () => handleOptionalAction(handleRemoveFromView, "Remove from project"),
     shouldRender: isEditingAllowed,
   });
 

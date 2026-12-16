@@ -64,7 +64,7 @@ export function DeleteProjectModal(props: DeleteProjectModal) {
       setToast({
         type: TOAST_TYPE.SUCCESS,
         title: "Success!",
-        message: "Project deleted successfully.",
+        message: "Team deleted successfully.",
       });
     } catch (_error) {
       setToast({
@@ -89,7 +89,7 @@ export function DeleteProjectModal(props: DeleteProjectModal) {
         <span>
           <p className="text-13 leading-7 text-secondary">
             Are you sure you want to delete project <span className="font-semibold break-words">{project?.name}</span>?
-            All of the data related to the project will be permanently removed. This action cannot be undone
+            All of the data related to the team will be permanently removed. This action cannot be undone
           </p>
         </span>
         <div className="text-secondary">
@@ -108,7 +108,7 @@ export function DeleteProjectModal(props: DeleteProjectModal) {
                 onChange={onChange}
                 ref={ref}
                 hasError={Boolean(errors.projectName)}
-                placeholder="Project name"
+                placeholder="Team name"
                 className="mt-2 w-full"
                 autoComplete="off"
               />
@@ -143,7 +143,7 @@ export function DeleteProjectModal(props: DeleteProjectModal) {
             Cancel
           </Button>
           <Button variant="error-fill" size="lg" type="submit" disabled={!canDelete} loading={isSubmitting}>
-            {isSubmitting ? "Deleting" : "Delete project"}
+            {isSubmitting ? "Deleting" : "Delete team"}
           </Button>
         </div>
       </form>

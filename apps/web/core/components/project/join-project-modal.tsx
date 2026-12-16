@@ -41,7 +41,7 @@ export function JoinProjectModal(props: TJoinProjectModalProps) {
         return;
       })
       .catch(() => {
-        console.error("Error joining project");
+        console.error("Error joining team");
       })
       .finally(() => {
         setIsJoiningLoading(false);
@@ -63,7 +63,7 @@ export function JoinProjectModal(props: TJoinProjectModalProps) {
           Cancel
         </Button>
         <Button variant="primary" size="lg" tabIndex={1} type="submit" onClick={handleJoin} loading={isJoiningLoading}>
-          {isJoiningLoading ? "Joining..." : "Join Project"}
+          {isJoiningLoading ? "Joining..." : "Join Team"}
         </Button>
       </div>
     </ModalCore>

@@ -4,4 +4,5 @@
  * See the LICENSE file for details.
  */
 
-export const useBulkOperationStatus = () => false;
+// Falkram: selection + bulk edit on (Linear-style action bar in components/issues/bulk-operations)
+export const useBulkOperationStatus = () => true;

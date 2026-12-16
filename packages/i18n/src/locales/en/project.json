@@ -19,9 +19,9 @@
     "start_date": "Start date",
     "end_date": "End date",
     "in_your_timezone": "In your timezone",
-    "transfer_work_items": "Transfer {count} work items",
+    "transfer_work_items": "Transfer {count} issues",
     "transfer": {
-      "no_cycles_available": "No other cycles available to transfer work items to."
+      "no_cycles_available": "No other cycles available to transfer issues to."
     },
     "date_range": "Date range",
     "add_date": "Add date",
@@ -29,9 +29,9 @@
       "label": "Active cycle",
       "progress": "Progress",
       "chart": "Burndown chart",
-      "priority_issue": "Priority work items",
+      "priority_issue": "Priority issues",
       "assignees": "Assignees",
-      "issue_burndown": "Work item burndown",
+      "issue_burndown": "Issue burndown",
       "ideal": "Ideal",
       "current": "Current",
       "labels": "Labels",
@@ -103,7 +103,7 @@
     "empty_state": {
       "general": {
         "title": "Group and timebox your work in Cycles.",
-        "description": "Break work down by timeboxed chunks, work backwards from your project deadline to set dates, and make tangible progress as a team.",
+        "description": "Break work down by timeboxed chunks, work backwards from your team deadline to set dates, and make tangible progress as a team.",
         "primary_button": {
           "text": "Set your first cycle",
           "comic": {
@@ -113,18 +113,18 @@
         }
       },
       "no_issues": {
-        "title": "No work items added to the cycle",
-        "description": "Add or create work items you wish to timebox and deliver within this cycle",
+        "title": "No issues added to the cycle",
+        "description": "Add or create issues you wish to timebox and deliver within this cycle",
         "primary_button": {
-          "text": "Create new work item"
+          "text": "Create new issue"
         },
         "secondary_button": {
-          "text": "Add existing work item"
+          "text": "Add existing issue"
         }
       },
       "completed_no_issues": {
-        "title": "No work items in the cycle",
-        "description": "No work items in the cycle. Work items are either transferred or hidden. To see hidden work items if any, update your display properties accordingly."
+        "title": "No issues in the cycle",
+        "description": "No issues in the cycle. Issues are either transferred or hidden. To see hidden issues if any, update your display properties accordingly."
       },
       "active": {
         "title": "No active cycle",
@@ -132,19 +132,19 @@
       },
       "archived": {
         "title": "No archived cycles yet",
-        "description": "To tidy up your project, archive completed cycles. Find them here once archived."
+        "description": "To tidy up your team, archive completed cycles. Find them here once archived."
       }
     }
   },
   "project_views": {
     "empty_state": {
       "general": {
-        "title": "Save filtered views for your project. Create as many as you need",
-        "description": "Views are a set of saved filters that you use frequently or want easy access to. All your colleagues in a project can see everyone's views and choose whichever suits their needs best.",
+        "title": "Save filtered views for your team. Create as many as you need",
+        "description": "Views are a set of saved filters that you use frequently or want easy access to. All your colleagues in a team can see everyone's views and choose whichever suits their needs best.",
         "primary_button": {
           "text": "Create your first view",
           "comic": {
-            "title": "Views work atop Work item properties.",
+            "title": "Views work atop Issue properties.",
             "description": "You can create a view from here with as many properties as filters as you see fit."
           }
         },
@@ -154,21 +154,21 @@
         }
       },
       "no_archived_issues": {
-        "title": "No archived work items yet",
-        "description": "Manually or through automation, you can archive work items that are completed or cancelled. Find them here once archived.",
+        "title": "No archived issues yet",
+        "description": "Manually or through automation, you can archive issues that are completed or cancelled. Find them here once archived.",
         "primary_button": {
           "text": "Set automation"
         }
       },
       "issues_empty_filter": {
-        "title": "No work items found matching the filters applied",
+        "title": "No issues found matching the filters applied",
         "secondary_button": {
           "text": "Clear all filters"
         }
       },
       "public": {
         "title": "No public pages yet",
-        "description": "See pages shared with everyone in your project right here.",
+        "description": "See pages shared with everyone in your team right here.",
         "primary_button": {
           "text": "Create your first page"
         }
@@ -190,25 +190,25 @@
   "project_issues": {
     "empty_state": {
       "no_issues": {
-        "title": "Create a work item and assign it to someone, even yourself",
-        "description": "Think of work items as jobs, tasks, work, or JTBD. Which we like. A work item and its sub-work items are usually time-based actionables assigned to members of your team. Your team creates, assigns, and completes work items to move your project towards its goal.",
+        "title": "Create an issue and assign it to someone, even yourself",
+        "description": "Think of issues as jobs, tasks, work, or JTBD. Which we like. An issue and its sub-issues are usually time-based actionables assigned to members of your team. Your team creates, assigns, and completes issues to move your team towards its goal.",
         "primary_button": {
-          "text": "Create your first work item",
+          "text": "Create your first issue",
           "comic": {
-            "title": "Work items are building blocks in Plane.",
-            "description": "Redesign the Plane UI, Rebrand the company, or Launch the new fuel injection system are examples of work items that likely have sub-work items."
+            "title": "Issues are building blocks in Plane.",
+            "description": "Redesign the Plane UI, Rebrand the company, or Launch the new fuel injection system are examples of issues that likely have sub-issues."
           }
         }
       },
       "no_archived_issues": {
-        "title": "No archived work items yet",
-        "description": "Manually or through automation, you can archive work items that are completed or cancelled. Find them here once archived.",
+        "title": "No archived issues yet",
+        "description": "Manually or through automation, you can archive issues that are completed or cancelled. Find them here once archived.",
         "primary_button": {
           "text": "Set automation"
         }
       },
       "issues_empty_filter": {
-        "title": "No work items found matching the filters applied",
+        "title": "No issues found matching the filters applied",
         "secondary_button": {
           "text": "Clear all filters"
         }
@@ -216,55 +216,55 @@
     }
   },
   "project_module": {
-    "add_module": "Add Module",
-    "update_module": "Update Module",
-    "create_module": "Create Module",
-    "archive_module": "Archive Module",
-    "restore_module": "Restore Module",
-    "delete_module": "Delete module",
+    "add_module": "Add Project",
+    "update_module": "Update Project",
+    "create_module": "Create Project",
+    "archive_module": "Archive Project",
+    "restore_module": "Restore Project",
+    "delete_module": "Delete project",
     "empty_state": {
       "general": {
-        "title": "Map your project milestones to Modules and track aggregated work easily.",
-        "description": "A group of work items that belong to a logical, hierarchical parent form a module. Think of them as a way to track work by project milestones. They have their own periods and deadlines as well as analytics to help you see how close or far you are from a milestone.",
+        "title": "Map your team milestones to Projects and track aggregated work easily.",
+        "description": "A group of issues that belong to a logical, hierarchical parent form a project. Think of them as a way to track work by team milestones. They have their own periods and deadlines as well as analytics to help you see how close or far you are from a milestone.",
         "primary_button": {
-          "text": "Build your first module",
+          "text": "Build your first project",
           "comic": {
-            "title": "Modules help group work by hierarchy.",
-            "description": "A cart module, a chassis module, and a warehouse module are all good example of this grouping."
+            "title": "Projects help group work by hierarchy.",
+            "description": "A cart project, a chassis project, and a warehouse project are all good example of this grouping."
           }
         }
       },
       "no_issues": {
-        "title": "No work items in the module",
-        "description": "Create or add work items which you want to accomplish as part of this module",
+        "title": "No issues in the project",
+        "description": "Create or add issues which you want to accomplish as part of this project",
         "primary_button": {
-          "text": "Create new work items"
+          "text": "Create new issues"
         },
         "secondary_button": {
-          "text": "Add an existing work item"
+          "text": "Add an existing issue"
         }
       },
       "archived": {
-        "title": "No archived Modules yet",
-        "description": "To tidy up your project, archive completed or cancelled modules. Find them here once archived."
+        "title": "No archived Projects yet",
+        "description": "To tidy up your team, archive completed or cancelled projects. Find them here once archived."
       },
       "sidebar": {
-        "in_active": "This module isn't active yet.",
+        "in_active": "This project isn't active yet.",
         "invalid_date": "Invalid date. Please enter valid date."
       }
     },
     "quick_actions": {
-      "archive_module": "Archive module",
-      "archive_module_description": "Only completed or canceled\nmodule can be archived.",
-      "delete_module": "Delete module"
+      "archive_module": "Archive project",
+      "archive_module_description": "Only completed or canceled\nproject can be archived.",
+      "delete_module": "Delete project"
     },
     "toast": {
       "copy": {
-        "success": "Module link copied to clipboard"
+        "success": "Project link copied to clipboard"
       },
       "delete": {
-        "success": "Module deleted successfully",
-        "error": "Failed to delete module"
+        "success": "Project deleted successfully",
+        "error": "Failed to delete project"
       }
     }
   },
@@ -272,7 +272,7 @@
     "empty_state": {
       "general": {
         "title": "Write a note, a doc, or a full knowledge base. Get Galileo, Plane's AI assistant, to help you get started",
-        "description": "Pages are thoughts potting space in Plane. Take down meeting notes, format them easily, embed work items, lay them out using a library of components, and keep them all in your project's context. To make short work of any doc, invoke Galileo, Plane's AI, with a shortcut or the click of a button.",
+        "description": "Pages are thoughts potting space in Plane. Take down meeting notes, format them easily, embed issues, lay them out using a library of components, and keep them all in your team's context. To make short work of any doc, invoke Galileo, Plane's AI, with a shortcut or the click of a button.",
         "primary_button": {
           "text": "Create your first page"
         }
@@ -286,7 +286,7 @@
       },
       "public": {
         "title": "No public pages yet",
-        "description": "See pages shared with everyone in your project right here.",
+        "description": "See pages shared with everyone in your team right here.",
         "primary_button": {
           "text": "Create your first page"
         }
@@ -300,36 +300,36 @@
   "disabled_project": {
     "empty_state": {
       "inbox": {
-        "title": "Intake is not enabled for the project.",
-        "description": "Intake helps you manage incoming requests to your project and add them as work items in your workflow. Enable intake from project settings to manage requests.",
+        "title": "Intake is not enabled for the team.",
+        "description": "Intake helps you manage incoming requests to your team and add them as issues in your workflow. Enable intake from team settings to manage requests.",
         "primary_button": {
           "text": "Manage features"
         }
       },
       "cycle": {
-        "title": "Cycles is not enabled for this project.",
-        "description": "Break work down by timeboxed chunks, work backwards from your project deadline to set dates, and make tangible progress as a team. Enable the cycles feature for your project to start using them.",
+        "title": "Cycles is not enabled for this team.",
+        "description": "Break work down by timeboxed chunks, work backwards from your team deadline to set dates, and make tangible progress as a team. Enable the cycles feature for your team to start using them.",
         "primary_button": {
           "text": "Manage features"
         }
       },
       "module": {
-        "title": "Modules are not enabled for the project.",
-        "description": "Modules are the building blocks of your project. Enable modules from project settings to start using them.",
+        "title": "Projects are not enabled for the team.",
+        "description": "Projects are the building blocks of your team. Enable projects from team settings to start using them.",
         "primary_button": {
           "text": "Manage features"
         }
       },
       "page": {
-        "title": "Pages are not enabled for the project.",
-        "description": "Pages are the building blocks of your project. Enable pages from project settings to start using them.",
+        "title": "Pages are not enabled for the team.",
+        "description": "Pages are the building blocks of your team. Enable pages from team settings to start using them.",
         "primary_button": {
           "text": "Manage features"
         }
       },
       "view": {
-        "title": "Views are not enabled for the project.",
-        "description": "Views are the building blocks of your project. Enable views from project settings to start using them.",
+        "title": "Views are not enabled for the team.",
+        "description": "Views are the building blocks of your team. Enable views from team settings to start using them.",
         "primary_button": {
           "text": "Manage features"
         }
@@ -353,7 +353,7 @@
     "order_by": {
       "name": "Name",
       "progress": "Progress",
-      "issues": "Number of work items",
+      "issues": "Number of issues",
       "due_date": "Due date",
       "created_at": "Created date",
       "manual": "Manual"
@@ -392,7 +392,7 @@
           "complete": "Import Complete"
         },
         "message": {
-          "success": "Successfully imported {count} member{plural} to the project.",
+          "success": "Successfully imported {count} member{plural} to the team.",
           "no_imports": "No new members were imported from the CSV file."
         },
         "stats": {

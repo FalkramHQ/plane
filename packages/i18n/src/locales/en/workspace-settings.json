@@ -75,14 +75,14 @@
       },
       "exports": {
         "heading": "Exports",
-        "description": "Export your project data in various formats and access your export history with download links.",
+        "description": "Export your team data in various formats and access your export history with download links.",
         "title": "Exports",
         "exporting": "Exporting",
         "previous_exports": "Previous exports",
         "export_separate_files": "Export the data into separate files",
-        "exporting_projects": "Exporting project",
+        "exporting_projects": "Exporting team",
         "format": "Format",
-        "filters_info": "Apply filters to export specific work items based on your criteria.",
+        "filters_info": "Apply filters to export specific issues based on your criteria.",
         "modal": {
           "title": "Export to",
           "toasts": {
@@ -99,7 +99,7 @@
       },
       "webhooks": {
         "heading": "Webhooks",
-        "description": "Automate notifications to external services when project events occur.",
+        "description": "Automate notifications to external services when team events occur.",
         "title": "Webhooks",
         "add_webhook": "Add webhook",
         "modal": {
@@ -182,27 +182,27 @@
       "imports": {
         "title": "Imports",
         "heading": "Imports",
-        "description": "Connect and import data from your existing project management tools to streamline your workflow integration."
+        "description": "Connect and import data from your existing team management tools to streamline your workflow integration."
       },
       "worklogs": {
         "title": "Worklogs",
         "heading": "Worklogs",
-        "description": "Download worklogs AKA timesheets for anyone in any project."
+        "description": "Download worklogs AKA timesheets for anyone in any team."
       },
       "group_syncing": {
         "title": "Group syncing",
         "heading": "Group syncing",
-        "description": "Link identity provider groups to projects and roles. User access updates automatically when group membership changes in your IdP, simplifying onboarding and offboarding.",
+        "description": "Link identity provider groups to teams and roles. User access updates automatically when group membership changes in your IdP, simplifying onboarding and offboarding.",
         "enable": {
           "title": "Enable group syncing",
-          "description": "Automatically add users to projects based on identity provider groups."
+          "description": "Automatically add users to teams based on identity provider groups."
         },
         "config": {
           "title": "Configure group sync",
-          "description": "Set up how identity provider groups are mapped to projects and roles.",
+          "description": "Set up how identity provider groups are mapped to teams and roles.",
           "sync_on_login": {
             "title": "Sync on login",
-            "description": "Update group membership and project access when a user signs in."
+            "description": "Update group membership and team access when a user signs in."
           },
           "sync_offline": {
             "title": "Offline sync",
@@ -210,7 +210,7 @@
           },
           "auto_remove": {
             "title": "Auto remove",
-            "description": "Automatically remove users from projects when they no longer match the group."
+            "description": "Automatically remove users from teams when they no longer match the group."
           },
           "group_attribute_key": {
             "title": "Group attribute key",
@@ -220,7 +220,7 @@
         },
         "group_mapping": {
           "title": "Group mapping",
-          "description": "Link identity provider groups to projects and roles.",
+          "description": "Link identity provider groups to teams and roles.",
           "button_text": "Add new group sync"
         },
         "toast": {
@@ -230,7 +230,7 @@
         },
         "delete_modal": {
           "title": "Delete group sync",
-          "content": "New users from this identity group will no longer be added to the project. Users already added will keep their current role."
+          "content": "New users from this identity group will no longer be added to the team. Users already added will keep their current role."
         },
         "modal": {
           "idp_group_name": {
@@ -239,14 +239,14 @@
             "placeholder": "Enter the IdP group names"
           },
           "project": {
-            "text": "Project",
-            "required": "Project is required",
-            "placeholder": "Select a project"
+            "text": "Team",
+            "required": "Team is required",
+            "placeholder": "Select a team"
           },
           "default_role": {
-            "text": "Project role",
-            "required": "Project role is required",
-            "placeholder": "Select a project role"
+            "text": "Team role",
+            "required": "Team role is required",
+            "placeholder": "Select a team role"
           }
         }
       },
@@ -256,28 +256,28 @@
         "description": "Configure your domain and enable Single sign-on"
       },
       "project_states": {
-        "title": "Project states",
-        "heading": "See progress overview for all projects.",
-        "description": "Project States is a Plane-only feature for tracking progress of all your projects by any project property.",
+        "title": "Team states",
+        "heading": "See progress overview for all teams.",
+        "description": "Team States is a Plane-only feature for tracking progress of all your teams by any team property.",
         "go_to_settings": "Go to settings"
       },
       "projects": {
-        "title": "Projects",
-        "description": "Manage project states, and enable project labels, and other configuration.",
+        "title": "Teams",
+        "description": "Manage team states, and enable team labels, and other configuration.",
         "tabs": {
-          "states": "Project states",
-          "labels": "Project labels"
+          "states": "Team states",
+          "labels": "Team labels"
         }
       },
       "templates": {
         "title": "Templates",
         "heading": "Templates",
-        "description": "Save 80% time spent on creating projects, work items, and pages when you use templates."
+        "description": "Save 80% time spent on creating teams, issues, and pages when you use templates."
       },
       "relations": {
         "title": "Relations",
         "heading": "Relations",
-        "description": "Create and manage relation types that connect work items across your workspace."
+        "description": "Create and manage relation types that connect issues across your workspace."
       },
       "cancel_trial": {
         "title": "Cancel your trial first.",
@@ -454,18 +454,18 @@
         "app_consent_unapproved_description": "Make sure you trust this app before connecting it to your workspace.",
         "go_to_app": "Go to app",
         "enable_app_mentions": "Enable App Mentions",
-        "enable_app_mentions_tooltip": "When this is enabled, Users can mention or assign Work Items to this application.",
+        "enable_app_mentions_tooltip": "When this is enabled, Users can mention or assign Issues to this application.",
         "scopes": "Scopes",
         "select_scopes": "Select Scopes",
         "read_access_to": "Read-only access to",
         "write_access_to": "Write access to",
-        "global_permission_expiration": "Global scopes are expiring soon. Use granular scopes instead. For example, use project:read instead of a global read.",
+        "global_permission_expiration": "Global scopes are expiring soon. Use granular scopes instead. For example, use team:read instead of a global read.",
         "selected_scopes": "{count} selected",
         "scopes_and_permissions": "Scopes & Permissions",
         "read": "Read",
         "write": "Write",
         "scope_description": {
-          "projects": "Access to projects, and all project related entities",
+          "projects": "Access to teams, and all team related entities",
           "wiki": "Access to wiki, and all wiki related entities",
           "workspaces": "Access to workspaces, and all workspace related entities",
           "stickies": "Access to stickies, and all sticky related entities",

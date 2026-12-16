@@ -148,33 +148,33 @@
 
     /* -------------------- Light mode color tokens -------------------- */
     /* Neutral colors */
-    --neutral-white: oklch(1 0 0);
-    --neutral-100: oklch(0.9848 0.0003 230.66);
-    --neutral-200: oklch(0.9696 0.0007 230.67);
-    --neutral-300: oklch(0.9543 0.001 230.67);
-    --neutral-400: oklch(0.9389 0.0014 230.68);
-    --neutral-500: oklch(0.9235 0.001733 230.6853);
-    --neutral-600: oklch(0.8925 0.0024 230.7);
-    --neutral-700: oklch(0.8612 0.0032 230.71);
-    --neutral-800: oklch(0.6668 0.0079 230.82);
-    --neutral-900: oklch(0.6161 0.009153 230.867);
-    --neutral-1000: oklch(0.5288 0.0083 230.88);
-    --neutral-1100: oklch(0.4377 0.0066 230.87);
-    --neutral-1200: oklch(0.2378 0.0029 230.83);
-    --neutral-black: oklch(0.1472 0.0034 230.83);
+    --neutral-white: oklch(1.0000 0.0000 89.88); /* #ffffff Linear light */
+    --neutral-100: oklch(0.9913 0.0013 286.38); /* #fcfcfd Linear light */
+    --neutral-200: oklch(0.9794 0.0013 286.38); /* #f8f8f9 Linear light */
+    --neutral-300: oklch(0.9647 0.0027 286.35); /* #f3f3f5 Linear light */
+    --neutral-400: oklch(0.9470 0.0040 286.32); /* #ededf0 Linear light */
+    --neutral-500: oklch(0.9231 0.0054 286.29); /* #e5e5e9 Linear light */
+    --neutral-600: oklch(0.8929 0.0068 286.26); /* #dbdbe0 Linear light */
+    --neutral-700: oklch(0.8586 0.0083 278.62); /* #cfd0d6 Linear light */
+    --neutral-800: oklch(0.7188 0.0120 269.51); /* #a1a4ac Linear light */
+    --neutral-900: oklch(0.6488 0.0146 262.36); /* #8a8f98 Linear light */
+    --neutral-1000: oklch(0.5406 0.0119 261.77); /* #6b6f76 Linear light */
+    --neutral-1100: oklch(0.3737 0.0153 259.81); /* #3c4149 Linear light */
+    --neutral-1200: oklch(0.2437 0.0059 271.17); /* #1f2023 Linear light */
+    --neutral-black: oklch(0.1723 0.0026 247.98); /* #0f1011 Linear light */
     /* Brand colors */
-    --brand-100: oklch(0.9847 0.0083 236.56);
-    --brand-200: oklch(0.9715 0.0167 230.9);
-    --brand-300: oklch(0.9428 0.0341 230.22);
-    --brand-400: oklch(0.9008 0.0587 232);
-    --brand-500: oklch(0.8414 0.0947 233.08);
-    --brand-600: oklch(0.7649 0.1392 236.3);
-    --brand-700: oklch(0.6766 0.1665 243.91);
-    --brand-900: oklch(0.4347 0.104093 242.4823);
-    --brand-1000: oklch(0.3399 0.0783 240.32);
-    --brand-1100: oklch(0.2626 0.0578 237.5);
-    --brand-1200: oklch(0.2093 0.0438 234.02);
-    --brand-default: oklch(0.4799 0.1158 242.91);
+    --brand-100: oklch(0.9717 0.0107 280.48); /* #f4f5fd Linear light */
+    --brand-200: oklch(0.9514 0.0176 279.06); /* #eceefb Linear light */
+    --brand-300: oklch(0.9090 0.0342 280.26); /* #dcdff8 Linear light */
+    --brand-400: oklch(0.8427 0.0588 279.72); /* #c3c8f2 Linear light */
+    --brand-500: oklch(0.7611 0.0878 279.02); /* #a5ace9 Linear light */
+    --brand-600: oklch(0.6764 0.1198 277.85); /* #868fe0 Linear light */
+    --brand-700: oklch(0.6134 0.1442 277.22); /* #7079d9 Linear light */
+    --brand-900: oklch(0.5114 0.1598 274.67); /* #4e59c0 Linear light */
+    --brand-1000: oklch(0.4417 0.1428 274.61); /* #3e47a0 Linear light */
+    --brand-1100: oklch(0.3655 0.1115 274.90); /* #2f3678 Linear light */
+    --brand-1200: oklch(0.2978 0.0873 275.38); /* #222758 Linear light */
+    --brand-default: oklch(0.5674 0.1585 275.21); /* #5e6ad2 Linear light */
     /* Green/Success colors */
     --green-100: oklch(0.9819 0.0181 155.83);
     --green-200: oklch(0.9624 0.0434 156.74);
@@ -398,34 +398,34 @@
 
     /* ---------- Dark mode color tokens ---------- */
     @variant dark {
-      /* Neutral colors */
-      --neutral-black: oklch(0.1689 0.0021 230.81);
-      --neutral-100: oklch(0.1932 0.002 230.81);
-      --neutral-200: oklch(0.2158 0.0025 230.82);
-      --neutral-300: oklch(0.2378 0.0029 230.83);
-      --neutral-400: oklch(0.2593 0.0033 230.84);
-      --neutral-500: oklch(0.3011 0.0041 230.85);
-      --neutral-600: oklch(0.3415 0.0049 230.86);
-      --neutral-700: oklch(0.3999 0.0059 230.87);
-      --neutral-800: oklch(0.5989 0.0096 230.88);
-      --neutral-900: oklch(0.6835 0.0074 230.81);
-      --neutral-1000: oklch(0.7655 0.0054 230.76);
-      --neutral-1100: oklch(0.8455 0.0035 230.72);
-      --neutral-1200: oklch(0.9235 0.001733 230.6853);
+      /* Neutral colors — Linear-style jet black */
+      --neutral-black: oklch(0.139 0.0029 246.26); /* #08090a */
+      --neutral-100: oklch(0.1723 0.0026 247.98); /* #0f1011 */
+      --neutral-200: oklch(0.195 0.0026 247.96); /* #141516 */
+      --neutral-300: oklch(0.2171 0.0025 247.94); /* #191a1b */
+      --neutral-400: oklch(0.2645 0.0098 268.31); /* #23252a */
+      --neutral-500: oklch(0.2931 0.0095 268.35); /* #2a2c31 */
+      --neutral-600: oklch(0.3333 0.0109 271.08); /* #34363c */
+      --neutral-700: oklch(0.3718 0.0106 271.12); /* #3e4046 */
+      --neutral-800: oklch(0.4237 0.0122 267.23); /* #4b4e55 */
+      --neutral-900: oklch(0.5092 0.0121 261.77); /* #62666d */
+      --neutral-1000: oklch(0.6488 0.0146 262.36); /* #8a8f98 */
+      --neutral-1100: oklch(0.8744 0.0152 260.73); /* #d0d6e0 */
+      --neutral-1200: oklch(0.9784 0.0011 197.14); /* #f7f8f8 */
       --neutral-white: oklch(0.9702 0 0);
-      /* Brand colors */
-      --brand-100: oklch(0.2029 0.03 232.24);
-      --brand-200: oklch(0.2513 0.0418 234.6);
-      --brand-300: oklch(0.3208 0.05806 236.44);
-      --brand-400: oklch(0.4088 0.077702 237.13);
-      --brand-500: oklch(0.4511 0.087024 237.37);
-      --brand-700: oklch(0.7408 0.100309 233.89);
-      --brand-800: oklch(0.8318 0.065614 232.07);
-      --brand-900: oklch(0.8969 0.040089 231.35);
-      --brand-1000: oklch(0.9409 0.022883 231.01);
-      --brand-1100: oklch(0.9704 0.011421 230.82);
-      --brand-1200: oklch(0.9856 0.005 228.82);
-      --brand-default: oklch(0.6311 0.126281 238.01);
+      /* Brand colors — Linear indigo */
+      --brand-100: oklch(0.2046 0.0357 280.32); /* #141527 */
+      --brand-200: oklch(0.2453 0.0547 278.57); /* #1b1d3a */
+      --brand-300: oklch(0.3086 0.0896 277.24); /* #26295c */
+      --brand-400: oklch(0.3891 0.1252 276.07); /* #353a86 */
+      --brand-500: oklch(0.4685 0.1569 275.52); /* #454cb0 */
+      --brand-700: oklch(0.692 0.1247 278.51); /* #8b93e8 */
+      --brand-800: oklch(0.7862 0.0841 279.76); /* #aeb4ef */
+      --brand-900: oklch(0.8578 0.0542 280.57); /* #c9cdf4 */
+      --brand-1000: oklch(0.9171 0.03 279.61); /* #dfe2f8 */
+      --brand-1100: oklch(0.9579 0.0161 282.27); /* #eff0fc */
+      --brand-1200: oklch(0.9801 0.008 278.64); /* #f7f8fe */
+      --brand-default: oklch(0.5674 0.1585 275.21); /* #5e6ad2 */
       /* Green colors */
       --green-100: oklch(0.2721 0.067322 152.52);
       --green-200: oklch(0.3935 0.0957 152.28);

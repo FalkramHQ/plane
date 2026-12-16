@@ -185,7 +185,7 @@ export const IssueDetailRoot = observer(function IssueDetailRoot(props: TIssueDe
           });
           await removeFromModulePromise;
         } catch (error) {
-          console.log("Error in removing issue from module:", error);
+          console.log("Error in removing issue from project:", error);
         }
       },
       changeModulesInIssue: async (
@@ -239,7 +239,8 @@ export const IssueDetailRoot = observer(function IssueDetailRoot(props: TIssueDe
         />
       ) : (
         <div className="flex h-full w-full overflow-hidden">
-          <div className="h-full w-full space-y-6 overflow-y-auto px-9 py-5">
+          <div className="h-full w-full overflow-y-auto">
+            <div className="mx-auto w-full max-w-[780px] space-y-6 px-10 py-10">
             <IssueMainContent
               workspaceSlug={workspaceSlug}
               projectId={projectId}
@@ -248,9 +249,10 @@ export const IssueDetailRoot = observer(function IssueDetailRoot(props: TIssueDe
               isEditable={isEditable}
               isArchived={is_archived}
             />
+            </div>
           </div>
           <div
-            className="fixed right-0 z-[5] h-full w-full min-w-[300px] border-l border-subtle bg-surface-1 sm:w-1/2 md:relative md:w-1/4 lg:min-w-80 xl:min-w-96"
+            className="fixed right-0 z-[5] h-full w-full min-w-[300px] border-l border-subtle bg-surface-1 sm:w-1/2 md:relative md:w-[300px] md:max-w-[300px] md:flex-shrink-0"
             style={issueDetailSidebarCollapsed ? { right: `-${window?.innerWidth || 0}px` } : {}}
           >
             <IssueDetailsSidebar

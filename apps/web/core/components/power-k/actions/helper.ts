@@ -8,7 +8,7 @@ import { store } from "@/lib/store-context";
 
 export const openProjectAndScrollToSidebar = (itemProjectId: string | undefined) => {
   if (!itemProjectId) {
-    console.warn("No project id provided. Cannot open project and scroll to sidebar.");
+    console.warn("No team id provided. Cannot open team and scroll to sidebar.");
     return;
   }
   // open the project list
