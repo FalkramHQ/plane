@@ -30,7 +30,7 @@ export const meta = () => [
   {
     name: "keywords",
     content:
-      "software development, plan, ship, software, accelerate, code management, release management, project management, work item tracking, agile, scrum, kanban, collaboration",
+      "software development, plan, ship, software, accelerate, code management, release management, project management, issue tracking, agile, scrum, kanban, collaboration",
   },
   {
     name: "viewport",
@@ -40,7 +40,7 @@ export const meta = () => [
   { property: "og:title", content: "Plane | Simple, extensible, open-source project management tool." },
   {
     property: "og:description",
-    content: "Open-source project management tool to manage work items, cycles, and product roadmaps easily",
+    content: "Open-source project management tool to manage issues, cycles, and product roadmaps easily",
   },
   { property: "og:url", content: "https://app.plane.so/" },
   { property: "og:image", content: "https://app.plane.so/og-image.png" },

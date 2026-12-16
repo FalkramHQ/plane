@@ -54,10 +54,22 @@ export interface IIssueProperties {
   className: string;
   activeLayout: string;
   isEpic?: boolean;
+  /** Linear-style list rows render state/priority as bare icons before the title ("leading") and the rest after it ("trailing"). */
+  slot?: "all" | "leading" | "trailing" | "state" | "priority";
 }
 
 export const IssueProperties = observer(function IssueProperties(props: IIssueProperties) {
-  const { issue, updateIssue, displayProperties, isReadOnly, className, isEpic = false } = props;
+  const { issue, updateIssue, displayProperties, isReadOnly, className, isEpic = false, slot = "all" } = props;
+  const isLinearRow = slot !== "all";
+  const showState = slot === "all" || slot === "leading" || slot === "state";
+  const showPriority = slot === "all" || slot === "leading" || slot === "priority";
+  const showLeading = showState || showPriority;
+  const showTrailing = slot === "all" || slot === "trailing";
+  // borderless, Linear-style chips in list rows
+  // Linear hides empty properties until you hover the row
+  const hiddenUntilHover = "hidden group-hover/list-block:block";
+  const v = <T extends string>(variant: T): T =>
+    (isLinearRow ? variant.replace("border-", "transparent-") : variant) as T;
   // i18n
   const { t } = useTranslation();
   // store hooks
@@ -197,308 +209,357 @@ export const IssueProperties = observer(function IssueProperties(props: IIssuePr
   return (
     <div className={className}>
       {/* basic properties */}
-      {/* state */}
-      <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="state">
-        {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
-        <div className="h-5" onFocus={handleEventPropagation} onClick={handleEventPropagation}>
-          <StateDropdown
-            buttonContainerClassName="truncate max-w-40"
-            value={issue.state_id}
-            onChange={handleState}
-            projectId={issue.project_id}
-            disabled={isReadOnly}
-            buttonVariant="border-with-text"
-            renderByDefault={isMobile}
-            showTooltip
-          />
-        </div>
-      </WithDisplayPropertiesHOC>
+      {showLeading && (
+        <>
+          {/* state */}
+          {showState && (
+            <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="state">
+              {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
+              <div className="h-5" onFocus={handleEventPropagation} onClick={handleEventPropagation}>
+                <StateDropdown
+                  buttonContainerClassName="truncate max-w-40"
+                  buttonClassName={isLinearRow ? "px-1" : undefined}
+                  value={issue.state_id}
+                  onChange={handleState}
+                  projectId={issue.project_id}
+                  disabled={isReadOnly}
+                  buttonVariant={isLinearRow ? "transparent-without-text" : "border-with-text"}
+                  renderByDefault={isMobile}
+                  showTooltip
+                />
+              </div>
+            </WithDisplayPropertiesHOC>
+          )}
 
-      {/* priority */}
-      <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="priority">
-        {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
-        <div className="h-5" onFocus={handleEventPropagation} onClick={handleEventPropagation}>
-          <PriorityDropdown
-            value={issue?.priority}
-            onChange={handlePriority}
-            disabled={isReadOnly}
-            buttonVariant="border-without-text"
-            renderByDefault={isMobile}
-            showTooltip
-          />
-        </div>
-      </WithDisplayPropertiesHOC>
-
-      {/* merged dates */}
-      <WithDisplayPropertiesHOC
-        displayProperties={displayProperties}
-        displayPropertyKey={["start_date", "due_date"]}
-        shouldRenderProperty={() => isDateRangeEnabled}
-      >
-        {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
-        <div className="h-5" onFocus={handleEventPropagation} onClick={handleEventPropagation}>
-          <DateRangeDropdown
-            value={{
-              from: getDate(issue.start_date) || undefined,
-              to: getDate(issue.target_date) || undefined,
-            }}
-            onSelect={(range) => {
-              handleStartDate(range?.from ?? null);
-              handleTargetDate(range?.to ?? null);
-            }}
-            hideIcon={{
-              from: false,
-            }}
-            isClearable
-            mergeDates
-            buttonVariant={issue.start_date || issue.target_date ? "border-with-text" : "border-without-text"}
-            buttonClassName={
-              shouldHighlightIssueDueDate(issue.target_date, stateDetails?.group) ? "text-danger-primary" : ""
-            }
-            clearIconClassName="text-primary!"
-            disabled={isReadOnly}
-            renderByDefault={isMobile}
-            showTooltip
-            renderPlaceholder={false}
-            customTooltipHeading="Date Range"
-          />
-        </div>
-      </WithDisplayPropertiesHOC>
-
-      {/* start date */}
-      <WithDisplayPropertiesHOC
-        displayProperties={displayProperties}
-        displayPropertyKey="start_date"
-        shouldRenderProperty={() => !isDateRangeEnabled}
-      >
-        {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
-        <div className="h-5" onFocus={handleEventPropagation} onClick={handleEventPropagation}>
-          <DateDropdown
-            value={issue.start_date ?? null}
-            onChange={handleStartDate}
-            maxDate={maxDate}
-            placeholder={t("common.order_by.start_date")}
-            icon={<StartDatePropertyIcon className="h-3 w-3 flex-shrink-0" />}
-            buttonVariant={issue.start_date ? "border-with-text" : "border-without-text"}
-            optionsClassName="z-10"
-            disabled={isReadOnly}
-            renderByDefault={isMobile}
-            showTooltip
-            labelClassName="text-caption-sm-regular"
-          />
-        </div>
-      </WithDisplayPropertiesHOC>
-
-      {/* target/due date */}
-      <WithDisplayPropertiesHOC
-        displayProperties={displayProperties}
-        displayPropertyKey="due_date"
-        shouldRenderProperty={() => !isDateRangeEnabled}
-      >
-        {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
-        <div className="h-5" onFocus={handleEventPropagation} onClick={handleEventPropagation}>
-          <DateDropdown
-            value={issue?.target_date ?? null}
-            onChange={handleTargetDate}
-            minDate={minDate}
-            placeholder={t("common.order_by.due_date")}
-            icon={<DueDatePropertyIcon className="h-3 w-3 shrink-0" />}
-            buttonVariant={issue.target_date ? "border-with-text" : "border-without-text"}
-            buttonClassName={
-              shouldHighlightIssueDueDate(issue.target_date, stateDetails?.group) ? "text-danger-primary" : ""
-            }
-            clearIconClassName="text-primary!"
-            optionsClassName="z-10"
-            disabled={isReadOnly}
-            renderByDefault={isMobile}
-            showTooltip
-            labelClassName="text-caption-sm-regular"
-          />
-        </div>
-      </WithDisplayPropertiesHOC>
-
-      {/* assignee */}
-      <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="assignee">
-        {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
-        <div className="h-5" onFocus={handleEventPropagation} onClick={handleEventPropagation}>
-          <MemberDropdown
-            projectId={issue?.project_id}
-            value={issue?.assignee_ids}
-            onChange={handleAssignee}
-            disabled={isReadOnly}
-            multiple
-            buttonVariant={issue.assignee_ids?.length > 0 ? "transparent-without-text" : "border-without-text"}
-            buttonClassName={issue.assignee_ids?.length > 0 ? "hover:bg-transparent px-0" : ""}
-            showTooltip={issue?.assignee_ids?.length === 0}
-            placeholder={t("common.assignees")}
-            optionsClassName="z-10"
-            tooltipContent=""
-            renderByDefault={isMobile}
-          />
-        </div>
-      </WithDisplayPropertiesHOC>
-
-      <>
-        {!isEpic && (
-          <>
-            {/* modules */}
-            {projectDetails?.module_view && (
-              <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="modules">
-                {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
-                <div className="h-5" onFocus={handleEventPropagation} onClick={handleEventPropagation}>
-                  <ModuleDropdown
-                    buttonContainerClassName="truncate max-w-40"
-                    projectId={issue?.project_id}
-                    value={issue?.module_ids ?? []}
-                    onChange={handleModule}
-                    disabled={isReadOnly}
-                    renderByDefault={isMobile}
-                    multiple
-                    buttonVariant="border-with-text"
-                    showCount
-                    showTooltip
-                  />
-                </div>
-              </WithDisplayPropertiesHOC>
-            )}
-
-            {/* cycles */}
-            {projectDetails?.cycle_view && (
-              <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="cycle">
-                {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
-                <div className="h-5" onFocus={handleEventPropagation} onClick={handleEventPropagation}>
-                  <CycleDropdown
-                    buttonContainerClassName="truncate max-w-40"
-                    projectId={issue?.project_id}
-                    value={issue?.cycle_id}
-                    onChange={handleCycle}
-                    disabled={isReadOnly}
-                    buttonVariant="border-with-text"
-                    renderByDefault={isMobile}
-                    showTooltip
-                  />
-                </div>
-              </WithDisplayPropertiesHOC>
-            )}
-          </>
-        )}
-      </>
-
-      {/* estimates */}
-      {projectId && areEstimateEnabledByProjectId(projectId?.toString()) && (
-        <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="estimate">
-          {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
-          <div className="h-5" onFocus={handleEventPropagation} onClick={handleEventPropagation}>
-            <EstimateDropdown
-              value={issue.estimate_point ?? undefined}
-              onChange={handleEstimate}
-              projectId={issue.project_id}
-              disabled={isReadOnly}
-              buttonVariant="border-with-text"
-              renderByDefault={isMobile}
-              showTooltip
-            />
-          </div>
-        </WithDisplayPropertiesHOC>
+          {/* priority */}
+          {showPriority && (
+            <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="priority">
+              {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
+              <div className="h-5" onFocus={handleEventPropagation} onClick={handleEventPropagation}>
+                <PriorityDropdown
+                  value={issue?.priority}
+                  onChange={handlePriority}
+                  disabled={isReadOnly}
+                  buttonVariant={isLinearRow ? "transparent-without-text" : "border-without-text"}
+                  buttonClassName={isLinearRow ? "px-1" : undefined}
+                  renderByDefault={isMobile}
+                  showTooltip
+                />
+              </div>
+            </WithDisplayPropertiesHOC>
+          )}
+        </>
       )}
 
-      {/* extra render properties */}
-      {/* sub-issues */}
-      {!isEpic && (
-        <WithDisplayPropertiesHOC
-          displayProperties={displayProperties}
-          displayPropertyKey="sub_issue_count"
-          shouldRenderProperty={(properties) => !!properties.sub_issue_count && !!subIssueCount}
-        >
-          <Tooltip
-            tooltipHeading={t("common.sub_work_items")}
-            tooltipContent={`${subIssueCount}`}
-            isMobile={isMobile}
-            renderByDefault={false}
+      {showTrailing && (
+        <>
+          {/* merged dates */}
+          <WithDisplayPropertiesHOC
+            displayProperties={displayProperties}
+            displayPropertyKey={["start_date", "due_date"]}
+            shouldRenderProperty={() => isDateRangeEnabled}
           >
             {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
             <div
+              className={cn("h-5", isLinearRow && !issue.start_date && !issue.target_date && hiddenUntilHover)}
               onFocus={handleEventPropagation}
-              onClick={(e) => {
-                e.stopPropagation();
-                e.preventDefault();
-                if (subIssueCount) redirectToIssueDetail();
-              }}
-              className={cn(
-                "flex h-5 flex-shrink-0 items-center justify-center gap-2 overflow-hidden rounded-sm border-[0.5px] border-strong px-2.5 py-1",
-                {
-                  "cursor-pointer hover:bg-layer-1": subIssueCount,
-                }
-              )}
+              onClick={handleEventPropagation}
             >
-              <ViewsIcon className="h-3 w-3 flex-shrink-0" strokeWidth={2} />
-              <div className="text-caption-sm-regular">{subIssueCount}</div>
+              <DateRangeDropdown
+                value={{
+                  from: getDate(issue.start_date) || undefined,
+                  to: getDate(issue.target_date) || undefined,
+                }}
+                onSelect={(range) => {
+                  handleStartDate(range?.from ?? null);
+                  handleTargetDate(range?.to ?? null);
+                }}
+                hideIcon={{
+                  from: false,
+                }}
+                isClearable
+                mergeDates
+                buttonVariant={v(issue.start_date || issue.target_date ? "border-with-text" : "border-without-text")}
+                buttonClassName={
+                  shouldHighlightIssueDueDate(issue.target_date, stateDetails?.group) ? "text-danger-primary" : ""
+                }
+                clearIconClassName="text-primary!"
+                disabled={isReadOnly}
+                renderByDefault={isMobile}
+                showTooltip
+                renderPlaceholder={false}
+                customTooltipHeading="Date Range"
+              />
             </div>
-          </Tooltip>
-        </WithDisplayPropertiesHOC>
+          </WithDisplayPropertiesHOC>
+
+          {/* start date */}
+          <WithDisplayPropertiesHOC
+            displayProperties={displayProperties}
+            displayPropertyKey="start_date"
+            shouldRenderProperty={() => !isDateRangeEnabled}
+          >
+            {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
+            <div
+              className={cn("h-5", isLinearRow && !issue.start_date && hiddenUntilHover)}
+              onFocus={handleEventPropagation}
+              onClick={handleEventPropagation}
+            >
+              <DateDropdown
+                value={issue.start_date ?? null}
+                onChange={handleStartDate}
+                maxDate={maxDate}
+                placeholder={t("common.order_by.start_date")}
+                icon={<StartDatePropertyIcon className="h-3 w-3 flex-shrink-0" />}
+                buttonVariant={v(issue.start_date ? "border-with-text" : "border-without-text")}
+                optionsClassName="z-10"
+                disabled={isReadOnly}
+                renderByDefault={isMobile}
+                showTooltip
+                labelClassName="text-caption-sm-regular"
+              />
+            </div>
+          </WithDisplayPropertiesHOC>
+
+          {/* target/due date */}
+          <WithDisplayPropertiesHOC
+            displayProperties={displayProperties}
+            displayPropertyKey="due_date"
+            shouldRenderProperty={() => !isDateRangeEnabled}
+          >
+            {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
+            <div
+              className={cn("h-5", isLinearRow && !issue.target_date && hiddenUntilHover)}
+              onFocus={handleEventPropagation}
+              onClick={handleEventPropagation}
+            >
+              <DateDropdown
+                value={issue?.target_date ?? null}
+                onChange={handleTargetDate}
+                minDate={minDate}
+                placeholder={t("common.order_by.due_date")}
+                icon={<DueDatePropertyIcon className="h-3 w-3 shrink-0" />}
+                buttonVariant={v(issue.target_date ? "border-with-text" : "border-without-text")}
+                buttonClassName={
+                  shouldHighlightIssueDueDate(issue.target_date, stateDetails?.group) ? "text-danger-primary" : ""
+                }
+                clearIconClassName="text-primary!"
+                optionsClassName="z-10"
+                disabled={isReadOnly}
+                renderByDefault={isMobile}
+                showTooltip
+                labelClassName="text-caption-sm-regular"
+              />
+            </div>
+          </WithDisplayPropertiesHOC>
+
+          {/* assignee */}
+          <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="assignee">
+            {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
+            <div
+              className={cn("h-5", isLinearRow && !issue.assignee_ids?.length && hiddenUntilHover)}
+              onFocus={handleEventPropagation}
+              onClick={handleEventPropagation}
+            >
+              <MemberDropdown
+                projectId={issue?.project_id}
+                value={issue?.assignee_ids}
+                onChange={handleAssignee}
+                disabled={isReadOnly}
+                multiple
+                buttonVariant={issue.assignee_ids?.length > 0 ? "transparent-without-text" : v("border-without-text")}
+                buttonClassName={issue.assignee_ids?.length > 0 ? "hover:bg-transparent px-0" : ""}
+                showTooltip={issue?.assignee_ids?.length === 0}
+                placeholder={t("common.assignees")}
+                optionsClassName="z-10"
+                tooltipContent=""
+                renderByDefault={isMobile}
+              />
+            </div>
+          </WithDisplayPropertiesHOC>
+
+          <>
+            {!isEpic && (
+              <>
+                {/* modules */}
+                {projectDetails?.module_view && (
+                  <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="modules">
+                    {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
+                    <div
+                      className={cn("h-5", isLinearRow && !issue.module_ids?.length && hiddenUntilHover)}
+                      onFocus={handleEventPropagation}
+                      onClick={handleEventPropagation}
+                    >
+                      <ModuleDropdown
+                        buttonContainerClassName="truncate max-w-40"
+                        projectId={issue?.project_id}
+                        value={issue?.module_ids ?? []}
+                        onChange={handleModule}
+                        disabled={isReadOnly}
+                        renderByDefault={isMobile}
+                        multiple
+                        buttonVariant={v("border-with-text")}
+                        showCount
+                        showTooltip
+                      />
+                    </div>
+                  </WithDisplayPropertiesHOC>
+                )}
+
+                {/* cycles */}
+                {projectDetails?.cycle_view && (
+                  <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="cycle">
+                    {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
+                    <div
+                      className={cn("h-5", isLinearRow && !issue.cycle_id && hiddenUntilHover)}
+                      onFocus={handleEventPropagation}
+                      onClick={handleEventPropagation}
+                    >
+                      <CycleDropdown
+                        buttonContainerClassName="truncate max-w-40"
+                        projectId={issue?.project_id}
+                        value={issue?.cycle_id}
+                        onChange={handleCycle}
+                        disabled={isReadOnly}
+                        buttonVariant={v("border-with-text")}
+                        renderByDefault={isMobile}
+                        showTooltip
+                      />
+                    </div>
+                  </WithDisplayPropertiesHOC>
+                )}
+              </>
+            )}
+          </>
+
+          {/* estimates */}
+          {projectId && areEstimateEnabledByProjectId(projectId?.toString()) && (
+            <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="estimate">
+              {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
+              <div
+                className={cn("h-5", isLinearRow && issue.estimate_point == null && hiddenUntilHover)}
+                onFocus={handleEventPropagation}
+                onClick={handleEventPropagation}
+              >
+                <EstimateDropdown
+                  value={issue.estimate_point ?? undefined}
+                  onChange={handleEstimate}
+                  projectId={issue.project_id}
+                  disabled={isReadOnly}
+                  buttonVariant={v("border-with-text")}
+                  renderByDefault={isMobile}
+                  showTooltip
+                />
+              </div>
+            </WithDisplayPropertiesHOC>
+          )}
+
+          {/* extra render properties */}
+          {/* sub-issues */}
+          {!isEpic && (
+            <WithDisplayPropertiesHOC
+              displayProperties={displayProperties}
+              displayPropertyKey="sub_issue_count"
+              shouldRenderProperty={(properties) => !!properties.sub_issue_count && !!subIssueCount}
+            >
+              <Tooltip
+                tooltipHeading={t("common.sub_work_items")}
+                tooltipContent={`${subIssueCount}`}
+                isMobile={isMobile}
+                renderByDefault={false}
+              >
+                {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
+                <div
+                  onFocus={handleEventPropagation}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    if (subIssueCount) redirectToIssueDetail();
+                  }}
+                  className={cn(
+                    `flex h-5 flex-shrink-0 items-center justify-center gap-1 overflow-hidden rounded-sm px-1.5 py-1 text-tertiary ${isLinearRow ? "" : "border-[0.5px] border-strong"}`,
+                    {
+                      "cursor-pointer hover:bg-layer-1": subIssueCount,
+                    }
+                  )}
+                >
+                  <ViewsIcon className="h-3 w-3 flex-shrink-0" strokeWidth={2} />
+                  <div className="text-caption-sm-regular">{subIssueCount}</div>
+                </div>
+              </Tooltip>
+            </WithDisplayPropertiesHOC>
+          )}
+
+          {/* attachments */}
+          <WithDisplayPropertiesHOC
+            displayProperties={displayProperties}
+            displayPropertyKey="attachment_count"
+            shouldRenderProperty={(properties) => !!properties.attachment_count && !!issue.attachment_count}
+          >
+            <Tooltip
+              tooltipHeading={t("common.attachments")}
+              tooltipContent={`${issue.attachment_count}`}
+              isMobile={isMobile}
+              renderByDefault={false}
+            >
+              {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
+              <div
+                className={`flex h-5 flex-shrink-0 items-center justify-center gap-1 overflow-hidden rounded-sm px-1.5 py-1 text-tertiary ${isLinearRow ? "" : "border-[0.5px] border-strong"}`}
+                onFocus={handleEventPropagation}
+                onClick={handleEventPropagation}
+              >
+                <Paperclip className="h-3 w-3 flex-shrink-0" strokeWidth={2} />
+                <div className="text-caption-sm-regular">{issue.attachment_count}</div>
+              </div>
+            </Tooltip>
+          </WithDisplayPropertiesHOC>
+
+          {/* link */}
+          <WithDisplayPropertiesHOC
+            displayProperties={displayProperties}
+            displayPropertyKey="link"
+            shouldRenderProperty={(properties) => !!properties.link && !!issue.link_count}
+          >
+            <Tooltip
+              tooltipHeading={t("common.links")}
+              tooltipContent={`${issue.link_count}`}
+              isMobile={isMobile}
+              renderByDefault={false}
+            >
+              {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
+              <div
+                className={`flex h-5 flex-shrink-0 items-center justify-center gap-1 overflow-hidden rounded-sm px-1.5 py-1 text-tertiary ${isLinearRow ? "" : "border-[0.5px] border-strong"}`}
+                onFocus={handleEventPropagation}
+                onClick={handleEventPropagation}
+              >
+                <LinkIcon className="h-3 w-3 flex-shrink-0" strokeWidth={2} />
+                <div className="text-caption-sm-regular">{issue.link_count}</div>
+              </div>
+            </Tooltip>
+          </WithDisplayPropertiesHOC>
+
+          {/* label */}
+          <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="labels">
+            <div
+              className={cn("flex items-center", {
+                "order-first": isLinearRow,
+                [hiddenUntilHover]: isLinearRow && !issue?.label_ids?.length,
+              })}
+            >
+              <IssuePropertyLabels
+                projectId={issue?.project_id || null}
+                value={issue?.label_ids || []}
+                defaultOptions={defaultLabelOptions}
+                onChange={handleLabel}
+                disabled={isReadOnly}
+                renderByDefault={isMobile}
+                hideDropdownArrow
+                maxRender={3}
+              />
+            </div>
+          </WithDisplayPropertiesHOC>
+        </>
       )}
-
-      {/* attachments */}
-      <WithDisplayPropertiesHOC
-        displayProperties={displayProperties}
-        displayPropertyKey="attachment_count"
-        shouldRenderProperty={(properties) => !!properties.attachment_count && !!issue.attachment_count}
-      >
-        <Tooltip
-          tooltipHeading={t("common.attachments")}
-          tooltipContent={`${issue.attachment_count}`}
-          isMobile={isMobile}
-          renderByDefault={false}
-        >
-          {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
-          <div
-            className="flex h-5 flex-shrink-0 items-center justify-center gap-2 overflow-hidden rounded-sm border-[0.5px] border-strong px-2.5 py-1"
-            onFocus={handleEventPropagation}
-            onClick={handleEventPropagation}
-          >
-            <Paperclip className="h-3 w-3 flex-shrink-0" strokeWidth={2} />
-            <div className="text-caption-sm-regular">{issue.attachment_count}</div>
-          </div>
-        </Tooltip>
-      </WithDisplayPropertiesHOC>
-
-      {/* link */}
-      <WithDisplayPropertiesHOC
-        displayProperties={displayProperties}
-        displayPropertyKey="link"
-        shouldRenderProperty={(properties) => !!properties.link && !!issue.link_count}
-      >
-        <Tooltip
-          tooltipHeading={t("common.links")}
-          tooltipContent={`${issue.link_count}`}
-          isMobile={isMobile}
-          renderByDefault={false}
-        >
-          {/* oxlint-disable-next-line jsx_a11y/click-events-have-key-events oxlint-disable-next-line jsx_a11y/no-static-element-interactions */}
-          <div
-            className="flex h-5 flex-shrink-0 items-center justify-center gap-2 overflow-hidden rounded-sm border-[0.5px] border-strong px-2.5 py-1"
-            onFocus={handleEventPropagation}
-            onClick={handleEventPropagation}
-          >
-            <LinkIcon className="h-3 w-3 flex-shrink-0" strokeWidth={2} />
-            <div className="text-caption-sm-regular">{issue.link_count}</div>
-          </div>
-        </Tooltip>
-      </WithDisplayPropertiesHOC>
-
-      {/* label */}
-      <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="labels">
-        <IssuePropertyLabels
-          projectId={issue?.project_id || null}
-          value={issue?.label_ids || []}
-          defaultOptions={defaultLabelOptions}
-          onChange={handleLabel}
-          disabled={isReadOnly}
-          renderByDefault={isMobile}
-          hideDropdownArrow
-          maxRender={3}
-        />
-      </WithDisplayPropertiesHOC>
     </div>
   );
 });

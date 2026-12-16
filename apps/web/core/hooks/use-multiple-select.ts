@@ -10,6 +10,13 @@ import { useMultipleSelectStore } from "@/hooks/store/use-multiple-select-store"
 //
 import useReloadConfirmations from "./use-reload-confirmation";
 
+const isTypingTarget = (target: EventTarget | null) => {
+  const el = target as HTMLElement | null;
+  if (!el) return false;
+  const tag = el.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable;
+};
+
 export type TEntityDetails = {
   entityID: string;
   groupID: string;
@@ -325,16 +332,44 @@ export const useMultipleSelect = (props: Props) => {
     if (disabled) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.shiftKey) return;
+      if (e.shiftKey || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (isTypingTarget(e.target)) return;
+      // Linear-style: j/k move like arrows
+      const key = e.key === "j" ? "ArrowDown" : e.key === "k" ? "ArrowUp" : e.key;
       const activeEntityDetails = getActiveEntityDetails();
+      if (key !== e.key && (activeEntityDetails || entitiesList.length)) e.preventDefault();
+      // x toggles selection of the focused row
+      if (e.key === "x" && activeEntityDetails) {
+        e.preventDefault();
+        handleEntitySelection(activeEntityDetails);
+        return;
+      }
+      // Enter opens the focused row
+      if (e.key === "Enter" && activeEntityDetails) {
+        const el = document.querySelector<HTMLElement>(
+          `[data-entity-id="${activeEntityDetails.entityID}"][data-entity-group-id="${activeEntityDetails.groupID}"] a, [data-entity-id="${activeEntityDetails.entityID}"][data-entity-group-id="${activeEntityDetails.groupID}"]`
+        );
+        const link = el?.closest("a") ?? el?.querySelector("a") ?? el;
+        if (link) {
+          e.preventDefault();
+          link.click();
+        }
+        return;
+      }
+      // Esc clears selection, then focus
+      if (e.key === "Escape" && !document.querySelector("[role='dialog']")) {
+        if (selectedEntityIds.length) clearSelection();
+        else if (activeEntityDetails) handleActiveEntityChange(null);
+        return;
+      }
       // set active entity id to the first entity
-      if (["ArrowUp", "ArrowDown"].includes(e.key) && !activeEntityDetails) {
+      if (["ArrowUp", "ArrowDown"].includes(key) && !activeEntityDetails) {
         const firstElementDetails = entitiesList[0];
         if (!firstElementDetails) return;
         handleActiveEntityChange(firstElementDetails);
       }
 
-      if (e.key === "ArrowDown" && activeEntityDetails) {
+      if (key === "ArrowDown" && activeEntityDetails) {
         if (!activeEntityDetails) return;
         const { nextEntity: nextActiveEntity } = getPreviousAndNextEntities(activeEntityDetails.entityID);
         if (nextActiveEntity) {
@@ -342,7 +377,7 @@ export const useMultipleSelect = (props: Props) => {
         }
       }
 
-      if (e.key === "ArrowUp" && activeEntityDetails) {
+      if (key === "ArrowUp" && activeEntityDetails) {
         if (!activeEntityDetails) return;
         const { previousEntity: previousActiveEntity } = getPreviousAndNextEntities(activeEntityDetails.entityID);
         if (previousActiveEntity) {
@@ -356,7 +391,17 @@ export const useMultipleSelect = (props: Props) => {
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [disabled, getActiveEntityDetails, entitiesList, groups, getPreviousAndNextEntities, handleActiveEntityChange]);
+  }, [
+    disabled,
+    getActiveEntityDetails,
+    entitiesList,
+    groups,
+    getPreviousAndNextEntities,
+    handleActiveEntityChange,
+    handleEntitySelection,
+    selectedEntityIds,
+    clearSelection,
+  ]);
 
   // clear selection on route change
   // useEffect(() => {
