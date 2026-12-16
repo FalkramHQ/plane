@@ -16,13 +16,13 @@ type TSidebarPropertyListItemProps = {
 };
 
 export function SidebarPropertyListItem(props: TSidebarPropertyListItemProps) {
-  const { icon: Icon, label, children, appendElement, childrenClassName } = props;
+  const { label, children, appendElement, childrenClassName } = props;
 
   return (
-    <div className="flex items-start gap-2">
-      <div className="flex h-7.5 w-30 shrink-0 items-center gap-1.5 text-body-xs-regular text-tertiary">
-        <Icon className="size-4 shrink-0" />
-        <span>{label}</span>
+    <div className="flex items-start gap-1">
+      {/* Linear-style: quiet label column, no icons */}
+      <div className="flex h-8 w-24 shrink-0 items-center gap-1.5 text-12 text-tertiary">
+        <span className="truncate">{label}</span>
         {appendElement}
       </div>
       <div className={cn("flex grow flex-wrap items-center gap-1", childrenClassName)}>{children}</div>

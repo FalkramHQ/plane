@@ -27,6 +27,7 @@ import { BreadcrumbLink } from "@/components/common/breadcrumb-link";
 import { CountChip } from "@/components/common/count-chip";
 // constants
 import { HeaderFilters } from "@/components/issues/filters";
+import { ISSUE_VIEW_TABS_SLOT_ID } from "@/components/issues/view-tabs";
 // helpers
 // hooks
 import { useCommandPalette } from "@/hooks/store/use-command-palette";
@@ -93,6 +94,7 @@ export const IssuesHeader = observer(function IssuesHeader() {
               <CountChip count={issuesCount} />
             </Tooltip>
           ) : null}
+          <div id={ISSUE_VIEW_TABS_SLOT_ID} className="flex items-center" />
         </div>
         {currentProjectDetails?.anchor ? (
           <a

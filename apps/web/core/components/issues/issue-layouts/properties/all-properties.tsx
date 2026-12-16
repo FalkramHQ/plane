@@ -55,19 +55,20 @@ export interface IIssueProperties {
   activeLayout: string;
   isEpic?: boolean;
   /** Linear-style list rows render state/priority as bare icons before the title ("leading") and the rest after it ("trailing"). */
-  slot?: "all" | "leading" | "trailing" | "state" | "priority";
+  slot?: "all" | "leading" | "trailing" | "state" | "priority" | "card";
 }
 
 export const IssueProperties = observer(function IssueProperties(props: IIssueProperties) {
   const { issue, updateIssue, displayProperties, isReadOnly, className, isEpic = false, slot = "all" } = props;
   const isLinearRow = slot !== "all";
-  const showState = slot === "all" || slot === "leading" || slot === "state";
-  const showPriority = slot === "all" || slot === "leading" || slot === "priority";
+  const isCard = slot === "card";
+  const showState = slot === "all" || isCard || slot === "leading" || slot === "state";
+  const showPriority = slot === "all" || isCard || slot === "leading" || slot === "priority";
   const showLeading = showState || showPriority;
-  const showTrailing = slot === "all" || slot === "trailing";
+  const showTrailing = slot === "all" || isCard || slot === "trailing";
   // borderless, Linear-style chips in list rows
   // Linear hides empty properties until you hover the row
-  const hiddenUntilHover = "hidden group-hover/list-block:block";
+  const hiddenUntilHover = isCard ? "hidden" : "hidden group-hover/list-block:block";
   const v = <T extends string>(variant: T): T =>
     (isLinearRow ? variant.replace("border-", "transparent-") : variant) as T;
   // i18n
